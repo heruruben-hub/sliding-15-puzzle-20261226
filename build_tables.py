@@ -33,8 +33,9 @@ main.py reconstructs a partition's heuristic as
 with the Manhattan total maintained incrementally during the search.
 
 The six group tables (corners first, then bands) are concatenated,
-deflate-compressed and base64-encoded into table.txt, plain text so the
-repository stays source-only.
+deflate-compressed and base64-encoded into table.txt as a single long
+base64 line (plus one trailing newline), plain text so the repository
+stays source-only.
 
 Usage:
     python3 build_tables.py            # build all six groups, then pack
@@ -182,10 +183,10 @@ def pack(parts):
     raw = b"".join(parts)
     assert len(raw) == 6 * TABLE_SIZE
     blob = base64.b64encode(zlib.compress(raw, 9)).decode("ascii")
-    lines = [blob[i:i + 100] for i in range(0, len(blob), 100)]
+    # One single base64 line, no wrapping, plus a trailing newline.
     with open("table.txt", "w", encoding="ascii") as fh:
-        fh.write("\n".join(lines) + "\n")
-    print("table.txt bytes:", sum(len(line) + 1 for line in lines))
+        fh.write(blob + "\n")
+    print("table.txt bytes:", len(blob) + 1)
 
 
 def main(argv):

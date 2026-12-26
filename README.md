@@ -38,7 +38,7 @@ A* search guided by additive (disjoint) pattern databases:
   answers to the matching file in `/output`. Python 3 standard library
   only.
 - `table.txt` — the six pattern-database tables, deflated and
-  base64-encoded text.
+  base64-encoded as a single long line of text.
 - `build_tables.py` — regenerates `table.txt` from scratch (0-1 BFS per
   group; the six groups can be built in parallel). Not run by the
   grader.

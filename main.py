@@ -83,7 +83,10 @@ def load_tables():
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                         "table.txt")
     with open(path, "rb") as fh:
-        raw = zlib.decompress(base64.b64decode(fh.read()))
+        # table.txt is one long base64 line; strip any whitespace
+        # (including the trailing newline) before decoding.
+        encoded = b"".join(fh.read().split())
+        raw = zlib.decompress(base64.b64decode(encoded))
     half = 3 * GROUP_SIZE
     return raw[:half], raw[half:]
 
